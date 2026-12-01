@@ -98,6 +98,8 @@ class xProject:
     sourcesFolderName = 'Sources'
     '''The name of the sources folder.'''
 
+    shortSourceNames = False
+
     @property
     def sourcesFolder(self):
         '''Returns the full path of the sources folder.'''
@@ -122,7 +124,11 @@ class xProject:
     @property
     def defaultSourcePath(self):
         '''Returns the full path of the default source.'''
-        return os.path.join(self.sourcesFolder, f"{self.familyName.replace(' ', '')}_{self.defaultName}.ufo")
+        fileName = f'{self.defaultName}.ufo'
+        if not self.shortSourceNames:
+            fileName = f'{self.defaultName}.ufo'
+            fileName = f"{self.familyName.replace(' ', '')}_{fileName}"
+        return os.path.join(self.sourcesFolder, fileName)
 
     @property
     def defaultLocation(self):
@@ -407,6 +413,7 @@ class xProject:
                 self.measurementsPath,
                 preflight=preflight,
                 ignoreTags=ignoreTags,
+                shortFileNames=self.shortSourceNames
         )
 
     def updateGlyphsFromDefault(self, glyphNames, oldDefaultPath, parametric=True, tuning=False, reference=False, preflight=False):
@@ -880,7 +887,6 @@ class xProject:
 
         parametricAxesAsDict = {}
         for tag in self.parametricAxes:
-
             # get default value
             if tag in self.measurementsDefault.values:
                 defaultValue = permille(self.measurementsDefault.values[tag], self.defaultFont.info.unitsPerEm)
@@ -891,7 +897,10 @@ class xProject:
             values = []
             for ufo in self.sourcesPaths:
                 if tag in ufo:
-                    value = int(os.path.splitext(os.path.split(ufo)[-1])[0].split('_')[-1][4:])
+                    fileName = os.path.splitext(os.path.split(ufo)[-1])[0]
+                    if not self.shortSourceNames:
+                        fileName = fileName.split('_')[-1]
+                    value = int(fileName[4:])
                     values.append(value)
             if len(values) == 2:
                 values.sort()
@@ -979,7 +988,12 @@ class xProject:
                     src.path = ufoPath
                     src.familyName = self.familyName if not familyName else familyName
                     L = self.defaultLocation.copy()
-                    value = int(os.path.splitext(os.path.split(ufoPath)[-1])[0].split('_')[-1][4:])
+
+                    fileName = os.path.splitext(os.path.split(ufoPath)[-1])[0]
+                    if self.shortSourceNames:
+                        fileName = fileName.split('_')[-1]
+
+                    value = int(fileName[4:])
                     src.styleName = src.name = f'{tag}{value}'
                     L[axisName] = value
                     src.location = L

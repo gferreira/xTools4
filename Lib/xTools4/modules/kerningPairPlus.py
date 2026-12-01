@@ -1,23 +1,23 @@
 # http://www.unicode.org/reports/tr44/#General_Category_Values
 CONTEXTS = {
-    'Ll' : 'non', # lowercase letter
-    'Lu' : 'HOH', # uppercase letter
-    'Lo' : 'non', # other letter
-    'Lm' : 'non', # modifier letter
-    'Nd' : '080', # decimal number
-    'No' : '080', # other number
-    'Zs' : 'non', # space separator
-    'Sm' : '080', # math symbol
-    'Pd' : 'non', # dash punctuation
-    'Pi' : 'non', # initial punctuation
-    'Pf' : 'non', # final punctuation
-    'Ps' : 'HOH', # open punctuation
-    'Pe' : 'HOH', # close punctuation
-    'Po' : 'non', # other punctuation
-    'Sk' : 'non', # modifier symbol
-    'Sc' : '080', # currency symbol
-    'So' : 'non', # other symbol
-    'Mn' : 'non', # non-spacing mark
+    'Ll' : 'nn', # lowercase letter
+    'Lu' : 'HH', # uppercase letter
+    'Lo' : 'nn', # other letter
+    'Lm' : 'nn', # modifier letter
+    'Nd' : '00', # decimal number
+    'No' : '00', # other number
+    'Zs' : 'nn', # space separator
+    'Sm' : '00', # math symbol
+    'Pd' : 'nn', # dash punctuation
+    'Pi' : 'nn', # initial punctuation
+    'Pf' : 'nn', # final punctuation
+    'Ps' : 'HH', # open punctuation
+    'Pe' : 'HH', # close punctuation
+    'Po' : 'nn', # other punctuation
+    'Sk' : 'nn', # modifier symbol
+    'Sc' : '00', # currency symbol
+    'So' : 'nn', # other symbol
+    'Mn' : 'nn', # non-spacing mark
 }
 
 
@@ -51,14 +51,14 @@ class KerningPairPlus:
     @property
     def glyphName1(self):
         if self.gName1.startswith('public.kern') and self.gName1 in self.font.groups:
-            return self.font.groups[self.gName1][0] 
+            return self.font.groups[self.gName1][0]
         else:
             return self.gName1
 
     @property
     def glyphName2(self):
         if self.gName2.startswith('public.kern') and self.gName2 in self.font.groups:
-            return self.font.groups[self.gName2][0] 
+            return self.font.groups[self.gName2][0]
         else:
             return self.gName2
 
@@ -72,12 +72,12 @@ class KerningPairPlus:
 
     @property
     def glyphsPre(self):
-        L = list(CONTEXTS[self.category1] if self.category1 in CONTEXTS else 'HOH')
+        L = list(CONTEXTS[self.category1] if self.category1 in CONTEXTS else 'HH')
         return [self.font.unicodeData.glyphNameForUnicode(ord(char)) for char in L]
 
     @property    
     def glyphsAfter(self):
-        L = list(CONTEXTS[self.category2] if self.category2 in CONTEXTS else 'HOH')
+        L = list(CONTEXTS[self.category2] if self.category2 in CONTEXTS else 'HH')
         return [self.font.unicodeData.glyphNameForUnicode(ord(char)) for char in L]
 
     @property

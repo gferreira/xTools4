@@ -1,4 +1,4 @@
-# menuTitle : decompose
+# menuTitle : ⚡ decompose
 
 from xTools4.dialogs.old import getLayerNames
 from xTools4.modules.fontutils import getGlyphs2

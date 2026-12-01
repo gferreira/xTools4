@@ -1,4 +1,4 @@
-# menuTitle : auto unicodes
+# menuTitle : ⚡ auto unicodes
 
 from xTools4.modules.messages import noFontOpen, noGlyphSelected, showMessage
 from xTools4.modules.unicode import autoUnicode, unicodesExtra

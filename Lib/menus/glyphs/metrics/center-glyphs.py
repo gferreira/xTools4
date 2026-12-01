@@ -1,4 +1,4 @@
-# menuTitle : center glyph
+# menuTitle : ⚡ center glyph
 
 from xTools4.modules.messages import noFontOpen, noGlyphSelected, showMessage
 from xTools4.modules.fontutils import getGlyphs2

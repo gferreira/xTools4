@@ -486,7 +486,7 @@ def applyValidationColors(font, defaultFont, colors=None, glyphNames=None):
 
     font.changed()
 
-def findUnwantedQuadraticOffCurvePoints(font):
+def findUnwantedQuadraticOffCurvePoints(font, mark=False):
     '''
     Scans all glyphs in a quadratic font searching for segments with 1 or 3 or more off-curve points.
 
@@ -505,6 +505,10 @@ def findUnwantedQuadraticOffCurvePoints(font):
                 print(f'\t\tsegment #{segment.index} has {len(segment)-1} off-curve point{"s" if len(segment)-1 !=1 else ""}')
         if glyph.name in foundGlyphs:
             print()
+
+    if mark:
+        for glyphName in foundGlyphs:
+            font[glyphName].markColor = 1, 0, 0, 0.35
 
     if not foundGlyphs:
         print('\tno problems found.\n')

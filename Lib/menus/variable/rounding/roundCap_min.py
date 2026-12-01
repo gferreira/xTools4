@@ -1,4 +1,4 @@
-# menuTitle: round cap min
+# menuTitle: ⚡ round cap min
 
 from importlib import reload
 import xTools4.modules.rounding

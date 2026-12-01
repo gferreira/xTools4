@@ -1,4 +1,4 @@
-# menuTitle : clear unicodes
+# menuTitle : ⚡ clear unicodes
 
 from xTools4.modules.messages import noFontOpen, noGlyphSelected, showMessage
 from xTools4.dialogs.old import getLayerNames

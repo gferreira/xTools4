@@ -1,4 +1,4 @@
-# menuTitle : skip export
+# menuTitle : ⚡ skip export
 
 from importlib import reload
 import xTools4.modules.fontutils

@@ -275,7 +275,7 @@ def renameGlyphMeasurements(measurementsPath, glyphNames, renameDict):
 
     print('...done.')
 
-def setSourceNamesFromMeasurements(sourcesFolder, familyName, measurementsPath, preflight=True, ignoreTags=[], infoFamilyName=None):
+def setSourceNamesFromMeasurements(sourcesFolder, familyName, measurementsPath, preflight=True, ignoreTags=[], infoFamilyName=None, shortFileNames=True):
 
     ### expects semi-correct source names -- ex: FamilyName_AXISmin.ufo
 
@@ -286,7 +286,11 @@ def setSourceNamesFromMeasurements(sourcesFolder, familyName, measurementsPath, 
 
     allSourceNames = []
     for sourcePath in sorted(allSources):
-        tag = os.path.splitext(os.path.split(sourcePath)[-1])[0].split('_')[-1][:4]
+        fileName = os.path.splitext(os.path.split(sourcePath)[-1])[0]
+        if shortFileNames:
+            fileName = fileName.split('_')[-1]
+
+        tag = fileName[:4]
 
         # set family name
         f = OpenFont(sourcePath, showInterface=False)
@@ -305,7 +309,7 @@ def setSourceNamesFromMeasurements(sourcesFolder, familyName, measurementsPath, 
 
         # exception: get tag value from file name
         else:
-            newValue = newValue1000 = int(os.path.splitext(os.path.split(sourcePath)[-1])[0].split('_')[-1][4:])
+            newValue = newValue1000 = fileName[4:]
 
         # set style name
         newStyleName = f'{tag}{newValue1000}'
@@ -316,7 +320,10 @@ def setSourceNamesFromMeasurements(sourcesFolder, familyName, measurementsPath, 
                 f.info.styleName = newStyleName
 
         # rename UFO file
-        newSourceName = f'{familyName.replace(' ', '-')}_{newStyleName}.ufo'
+        newSourceName = f'{newStyleName}.ufo'
+        if not shortFileNames:
+            newSourceName = f"{familyName.replace(' ', '-')}_{newSourceName}"
+
         newSourcePath = os.path.join(sourcesFolder, newSourceName)
         if not preflight:
             f.save()
